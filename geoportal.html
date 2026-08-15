@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Geo-Portal | Kurunegala</title>
+<meta name="description" content="Interactive map and downloadable geospatial data for Kurunegala city landmarks and public services.">
+<link rel="stylesheet" href="css/style.css">
+<!-- Leaflet — free, open-source mapping library -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+</head>
+<body>
+
+<a href="#main" class="skip-link">Skip to main content</a>
+
+<div class="topbar">
+  <div class="container">
+    <span>North Western Province &middot; Sri Lanka</span>
+    <span><span class="divider">&#9670;</span>A community website &amp; geo-portal for Kurunegala</span>
+  </div>
+</div>
+
+<header class="masthead">
+  <div class="container">
+    <a href="index.html" class="brand">
+      <svg class="seal" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="32" cy="32" r="27" stroke="#d9ae6c" stroke-width="1.4"/>
+        <circle cx="32" cy="32" r="21" stroke="#d9ae6c" stroke-width="1"/>
+        <path d="M32 12 L36 30 L32 34 L28 30 Z" fill="#d9ae6c"/>
+        <path d="M32 52 L28 34 L32 30 L36 34 Z" fill="#d9ae6c"/>
+        <path d="M12 32 L30 28 L34 32 L30 36 Z" fill="#d9ae6c"/>
+        <path d="M52 32 L34 36 L30 32 L34 28 Z" fill="#d9ae6c"/>
+        <circle cx="32" cy="32" r="2.6" fill="#d9ae6c"/>
+      </svg>
+      <span class="name">Kurunegala<small>City &amp; Geo-Portal</small></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">
+      <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+    </button>
+    <nav class="main-nav" id="mainNav">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About &amp; History</a></li>
+        <li><a href="administration.html">Administration</a></li>
+        <li><a href="geoportal.html" aria-current="page">Geo-Portal</a></li>
+        <li><a href="contact.html">Community</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="page-banner">
+    <div class="container">
+      <p class="eyebrow">Spatial Data</p>
+      <h1>Kurunegala Geo-Portal</h1>
+      <p>An interactive map of the town's landmarks, administrative offices and public services, free to explore, and free to export as data.</p>
+    </div>
+  </div>
+
+  <section>
+    <div class="container">
+
+      <p style="margin-bottom:2rem;">This page is built on <strong>Leaflet</strong>, an open-source
+        mapping library, with base map tiles from <strong>OpenStreetMap</strong> and
+        <strong>CARTO</strong> ; both free to use. Toggle the layers on the left to filter
+        what's shown, click any marker for details, or use the coordinate box to jump straight to
+        a location. The same points are listed as a table further down the page, and the whole
+        set can be downloaded as a GeoJSON file for use in other GIS software.</p>
+
+      <div class="geo-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="geo-sidebar">
+          <h3>Map Layers</h3>
+          <label class="layer-item"><input type="checkbox" data-layer="heritage" checked> Heritage &amp; Landmarks</label>
+          <label class="layer-item"><input type="checkbox" data-layer="admin" checked> Administrative Offices</label>
+          <label class="layer-item"><input type="checkbox" data-layer="service" checked> Public Services</label>
+          <label class="layer-item"><input type="checkbox" id="boundaryToggle" checked> Municipal area (illustrative)</label>
+
+          <hr>
+
+          <h3>Base Map</h3>
+          <label class="layer-item"><input type="radio" name="baseLayer" value="light" checked> Standard</label>
+          <label class="layer-item"><input type="radio" name="baseLayer" value="dark"> Ink (dark)</label>
+
+          <hr>
+
+          <h3>Jump to Coordinates</h3>
+          <label class="small" for="latInput">Latitude</label>
+          <input type="text" id="latInput" placeholder="e.g. 7.4833">
+          <label class="small" for="lngInput">Longitude</label>
+          <input type="text" id="lngInput" placeholder="e.g. 80.3667">
+          <button class="btn btn-outline" id="locateBtn" type="button">Go to point</button>
+          <button class="btn btn-outline" id="resetBtn" type="button" style="margin-top:.5rem;">Reset view</button>
+
+          <hr>
+
+          <h3>Export Data</h3>
+          <p style="font-size:.85rem; color:#5a4a30; margin-bottom:.7rem;">Download the mapped points below as a GeoJSON file, ready for QGIS, ArcGIS or any other GIS tool.</p>
+          <button class="btn btn-solid" id="exportBtn" type="button">Download GeoJSON</button>
+        </aside>
+
+        <!-- MAP -->
+        <div>
+          <div class="map-frame">
+            <span class="corner tl"></span><span class="corner tr"></span>
+            <span class="corner bl"></span><span class="corner br"></span>
+            <div id="map"></div>
+          </div>
+          <p class="map-caption">Marker positions are approximate and placed for illustrative
+            purposes based on general place descriptions; the municipal boundary shown is a
+            simple illustrative circle, not a surveyed line. Verify exact coordinates against an
+            official source before using this data beyond coursework.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="compass-divider" role="presentation">
+    <span class="line"></span>
+    <svg viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="27" stroke="#b8863b" stroke-width="1.2"/><path d="M32 8 L37 30 L32 35 L27 30 Z" fill="#b8863b"/><path d="M32 56 L27 35 L32 30 L37 35 Z" fill="#b8863b"/><path d="M8 32 L30 27 L35 32 L30 37 Z" fill="#b8863b"/><path d="M56 32 L35 37 L30 32 L35 27 Z" fill="#b8863b"/><circle cx="32" cy="32" r="2.4" fill="#b8863b"/></svg>
+    <span class="line"></span>
+  </div>
+
+  <!-- HOW TO USE -->
+  <section style="background: var(--cream-deep2); border-top:1px solid var(--paper-line); border-bottom:1px solid var(--paper-line);">
+    <div class="container">
+      <p class="eyebrow">Getting the Most Out of It</p>
+      <h2 style="margin-bottom:1.6rem;">How to Use This Geo-Portal</h2>
+      <ol class="steps-list" style="max-width:60ch;">
+        <li>Untick a layer in the sidebar to hide that category of marker, or tick it again to bring it back.</li>
+        <li>Click any marker on the map to see its name and a short note in a pop-up.</li>
+        <li>Enter a latitude and longitude and press <em>Go to point</em> to jump straight there ; useful for checking a location before a site visit.</li>
+        <li>Press <em>Download GeoJSON</em> to save the current dataset to your device for use in QGIS, ArcGIS Online, or Google My Maps.</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- DATA TABLE -->
+  <section>
+    <div class="container">
+      <p class="eyebrow">The Underlying Data</p>
+      <h2 style="margin-bottom:1.6rem;">Mapped Points</h2>
+      <div style="overflow-x:auto;">
+        <table class="data-table" id="pointsTable">
+          <caption>All points currently plotted on the Geo-Portal map</caption>
+          <thead>
+            <tr><th>Name</th><th>Category</th><th>Latitude</th><th>Longitude</th><th>Notes</th></tr>
+          </thead>
+          <tbody>
+            <!-- filled in by js/geoportal.js so the table always matches the map -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="cols">
+      <div>
+        <h4>Kurunegala Geo-Portal</h4>
+        <p>An independent, student-built information site for Kurunegala city, made as part of a
+          university assignment on communication technologies for urban planning. Not an official
+          Municipal Council publication.</p>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About &amp; History</a></li>
+          <li><a href="administration.html">Administration</a></li>
+          <li><a href="geoportal.html">Geo-Portal</a></li>
+          <li><a href="contact.html">Community</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Find Us</h4>
+        <ul>
+          <li>Kurunegala, North Western Province, Sri Lanka</li>
+          <li>Postal code 60000</li>
+        </ul>
+      </div>
+    </div>
+    <div class="bottom">
+      <span>&copy; 2026 Kurunegala Geo-Portal. Built for PL1106 Communication Technologies.</span>
+      <span>Map data &copy; OpenStreetMap contributors, CARTO</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/script.js"></script>
+<!-- Leaflet — free, open-source mapping library -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="js/geoportal.js"></script>
+</body>
+</html>

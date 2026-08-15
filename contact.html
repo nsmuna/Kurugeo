@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Community | Kurunegala Geo-Portal</title>
+<meta name="description" content="Get in touch, leave feedback, or find Kurunegala's community pages.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<a href="#main" class="skip-link">Skip to main content</a>
+
+<div class="topbar">
+  <div class="container">
+    <span>North Western Province &middot; Sri Lanka</span>
+    <span><span class="divider">&#9670;</span>A community website &amp; geo-portal for Kurunegala</span>
+  </div>
+</div>
+
+<header class="masthead">
+  <div class="container">
+    <a href="index.html" class="brand">
+      <svg class="seal" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="32" cy="32" r="27" stroke="#d9ae6c" stroke-width="1.4"/>
+        <circle cx="32" cy="32" r="21" stroke="#d9ae6c" stroke-width="1"/>
+        <path d="M32 12 L36 30 L32 34 L28 30 Z" fill="#d9ae6c"/>
+        <path d="M32 52 L28 34 L32 30 L36 34 Z" fill="#d9ae6c"/>
+        <path d="M12 32 L30 28 L34 32 L30 36 Z" fill="#d9ae6c"/>
+        <path d="M52 32 L34 36 L30 32 L34 28 Z" fill="#d9ae6c"/>
+        <circle cx="32" cy="32" r="2.6" fill="#d9ae6c"/>
+      </svg>
+      <span class="name">Kurunegala<small>City &amp; Geo-Portal</small></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">
+      <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+    </button>
+    <nav class="main-nav" id="mainNav">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About &amp; History</a></li>
+        <li><a href="administration.html">Administration</a></li>
+        <li><a href="geoportal.html">Geo-Portal</a></li>
+        <li><a href="contact.html" aria-current="page">Community</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="page-banner">
+    <div class="container">
+      <p class="eyebrow">Stay Connected</p>
+      <h1>Community</h1>
+      <p>Questions, corrections, or just a comment about the site, this is the place for it.</p>
+    </div>
+  </div>
+
+  <!-- CONTACT + FORM -->
+  <section>
+    <div class="container prose-split">
+
+      <div>
+        <p class="eyebrow">Reach Us</p>
+        <h2>Contact Details</h2>
+        <dl class="contact-details">
+          <dt>Municipal Council Office</dt>
+          <dd>Kurunegala Municipal Council, Kurunegala, North Western Province</dd>
+
+          <dt>Phone</dt>
+          037-2222275
+
+          <dt>Email</dt>
+          kurumc@gmail.com
+
+          <dt>Office hours</dt>
+          <dd>8.30 AM - 4 PM</dd>
+        </dl>
+
+        
+      </div>
+
+      <div class="form-panel">
+        <h2 style="margin-bottom:1.2rem;">Send Feedback</h2>
+        <form id="feedbackForm" novalidate>
+          <div class="field">
+            <label for="fName">Name</label>
+            <input type="text" id="fName" name="name" required>
+          </div>
+          <div class="field">
+            <label for="fEmail">Email</label>
+            <input type="email" id="fEmail" name="email" required>
+          </div>
+          <div class="field">
+            <label for="fSubject">Subject</label>
+            <input type="text" id="fSubject" name="subject">
+          </div>
+          <div class="field">
+            <label for="fMessage">Message</label>
+            <textarea id="fMessage" name="message" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-solid">Send Message</button>
+          <div class="form-msg" id="feedbackMsg">Thank you &mdash; your message has been noted. (This is a static demo form; nothing is sent from here yet.)</div>
+        </form>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="compass-divider" role="presentation">
+    <span class="line"></span>
+    <svg viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="27" stroke="#b8863b" stroke-width="1.2"/><path d="M32 8 L37 30 L32 35 L27 30 Z" fill="#b8863b"/><path d="M32 56 L27 35 L32 30 L37 35 Z" fill="#b8863b"/><path d="M8 32 L30 27 L35 32 L30 37 Z" fill="#b8863b"/><path d="M56 32 L35 37 L30 32 L35 27 Z" fill="#b8863b"/><circle cx="32" cy="32" r="2.4" fill="#b8863b"/></svg>
+    <span class="line"></span>
+  </div>
+
+  <!-- COMMENTS -->
+  <section style="background: var(--cream-deep2); border-top:1px solid var(--paper-line); border-bottom:1px solid var(--paper-line);">
+    <div class="container">
+      <p class="eyebrow">Community Board</p>
+      <h2 style="margin-bottom:1.6rem;">Comments</h2>
+
+        <div class="comment-card">
+          <span class="who">Ishara</span><span class="when">1 month ago</span>
+          <p>The clock tower history section is exactly what I needed for a school project, thank you.</p>
+        </div>
+      </div>
+
+      <form id="commentForm" style="margin-top:1.6rem;" novalidate>
+        <div class="field">
+          <label for="cName">Your name</label>
+          <input type="text" id="cName" required>
+        </div>
+        <div class="field">
+          <label for="cText">Comment</label>
+          <textarea id="cText" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-outline">Post Comment</button>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="cols">
+      <div>
+        <h4>Kurunegala Geo-Portal</h4>
+        <p>An independent, student-built information site for Kurunegala city, made as part of a
+          university assignment on communication technologies for urban planning. Not an official
+          Municipal Council publication.</p>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About &amp; History</a></li>
+          <li><a href="administration.html">Administration</a></li>
+          <li><a href="geoportal.html">Geo-Portal</a></li>
+          <li><a href="contact.html">Community</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Find Us</h4>
+        <ul>
+          <li>Kurunegala, North Western Province, Sri Lanka</li>
+          <li>Postal code 60000</li>
+        </ul>
+      </div>
+    </div>
+    <div class="bottom">
+      <span>&copy; 2026 Kurunegala Geo-Portal. Built for PL1106 Communication Technologies.</span>
+      <span>Map data &copy; OpenStreetMap contributors</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>
